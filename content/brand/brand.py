@@ -152,3 +152,14 @@ def chrome(img, n, total, dark, label):
 def save(img, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path, quality=94)
+
+
+# lining figures (Playfair по умолчанию рисует «старостильные» цифры: 300 → зоо)
+_orig_text = ImageDraw.ImageDraw.text
+_orig_len = ImageDraw.ImageDraw.textlength
+def _text(self, xy, text, *a, **k):
+    k.setdefault('features', ['lnum']); return _orig_text(self, xy, text, *a, **k)
+def _len(self, text, *a, **k):
+    k.setdefault('features', ['lnum']); return _orig_len(self, text, *a, **k)
+ImageDraw.ImageDraw.text = _text
+ImageDraw.ImageDraw.textlength = _len
